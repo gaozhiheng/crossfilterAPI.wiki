@@ -1,7 +1,4 @@
 Corssfilter API详解
-	
-
- 
 # 1.	关于crossfilte
 Crossfilter是一个js库，为js环境下（通常是前端）处理多维度大数据集提供了有力工具。现今，客户端机器的性能已得到飞跃式发展，有了这个库，我们大可以放心地把大量数据查询到客户机，然后在此基础上进行多维度的数据统计汇总分析。据介绍，其运算速度极快，在百万级别的数据量下，仍然可以把响应时间控制在30ms之内。
 下面介绍其API的使用方法。详细参见：http://square.github.io/crossfilter/。
@@ -20,7 +17,8 @@ Crossfilter是一个js库，为js环境下（通常是前端）处理多维度�
         {date: "2011-11-14T17:22:59Z", quantity: 2, total: 90, tip: 0, type: "tab"},
         {date: "2011-11-14T17:25:45Z", quantity: 2, total: 200, tip: 0, type: "cash"},
         {date: "2011-11-14T17:29:52Z", quantity: 1, total: 200, tip: 100, type: "visa"}
-    ]);`   
+    ]);` 
+
    返回值是一个经过复杂封装的crossfilter对象，它具备以下方法。
 1.	add:ƒ add(newData)，增加数据记录。
 2.	dimension:ƒ dimension(value)，创建维度。
@@ -76,22 +74,25 @@ paymentsByTotal.filter(null); // 取payments中所有记录
 
 下面可以验证一下filter对crossfilter.remove方法的影响：
 首先设置过滤器: paymentsByTotal.filter(200); // 取payments中 total= 200 的记录
+
 然后调用删除数据方法：payments.remove();
+
 清除过滤器paymentsByTotal.filter();
+
 查看数据：paymentsByTotal.top(12);
 1.	(10) [{…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}]
-1.	0:{date: "2011-11-14T16:28:54Z", quantity: 1, total: 300, tip: 200, type: "visa"}
-2.	1:{date: "2011-11-14T16:20:19Z", quantity: 2, total: 190, tip: 100, type: "tab"}
-3.	2:{date: "2011-11-14T16:17:54Z", quantity: 2, total: 190, tip: 100, type: "tab"}
-4.	3:{date: "2011-11-14T16:54:06Z", quantity: 1, total: 100, tip: 0, type: "cash"}
-5.	4:{date: "2011-11-14T17:22:59Z", quantity: 2, total: 90, tip: 0, type: "tab"}
-6.	5:{date: "2011-11-14T17:07:21Z", quantity: 2, total: 90, tip: 0, type: "tab"}
-7.	6:{date: "2011-11-14T16:58:03Z", quantity: 2, total: 90, tip: 0, type: "tab"}
-8.	7:{date: "2011-11-14T16:53:41Z", quantity: 2, total: 90, tip: 0, type: "tab"}
-9.	8:{date: "2011-11-14T16:48:46Z", quantity: 2, total: 90, tip: 0, type: "tab"}
-10.	9:{date: "2011-11-14T16:30:43Z", quantity: 2, total: 90, tip: 0, type: "tab"}
-11.	length:10
-12.	__proto__:Array(0)
+   1.	0:{date: "2011-11-14T16:28:54Z", quantity: 1, total: 300, tip: 200, type: "visa"}
+   2.	1:{date: "2011-11-14T16:20:19Z", quantity: 2, total: 190, tip: 100, type: "tab"}
+   3.	2:{date: "2011-11-14T16:17:54Z", quantity: 2, total: 190, tip: 100, type: "tab"}
+   4.	3:{date: "2011-11-14T16:54:06Z", quantity: 1, total: 100, tip: 0, type: "cash"}
+   5.	4:{date: "2011-11-14T17:22:59Z", quantity: 2, total: 90, tip: 0, type: "tab"}
+   6.	5:{date: "2011-11-14T17:07:21Z", quantity: 2, total: 90, tip: 0, type: "tab"}
+   7.	6:{date: "2011-11-14T16:58:03Z", quantity: 2, total: 90, tip: 0, type: "tab"}
+   8.	7:{date: "2011-11-14T16:53:41Z", quantity: 2, total: 90, tip: 0, type: "tab"}
+   9.	8:{date: "2011-11-14T16:48:46Z", quantity: 2, total: 90, tip: 0, type: "tab"}
+   10.	9:{date: "2011-11-14T16:30:43Z", quantity: 2, total: 90, tip: 0, type: "tab"}
+   11.	length:10
+   12.	__proto__:Array(0)
 从以上运行结果可以看到，total=200的两条记录已经从数据集中删除了。
 # 4.	汇总dimension.group([groupValue])
 把维度数据集按groupValue返回值进行分类统计。默认是统计记录数。
