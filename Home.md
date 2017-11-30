@@ -7,7 +7,7 @@ Crossfilter是一个js库，为js环境下（通常是前端）处理多维度�
 下面介绍其API的使用方法。详细参见：http://square.github.io/crossfilter/。
 # 2.	创建crossfilter对象crossfilter([records])
    在调用API之前，我们需要首先以记录集矩阵为输入，调用构造函数，创建crossfilter对象。代码如下，你可以把crossfilter.js和crossfilter_test.html两个文件下载到本地，然后用chrome浏览器打开crossfilter_test.html，代码将会自动执行。
-``    var payments = crossfilter([
+` var payments = crossfilter([
         {date: "2011-11-14T16:17:54Z", quantity: 2, total: 190, tip: 100, type: "tab"},
         {date: "2011-11-14T16:20:19Z", quantity: 2, total: 190, tip: 100, type: "tab"},
         {date: "2011-11-14T16:28:54Z", quantity: 1, total: 300, tip: 200, type: "visa"},
@@ -20,7 +20,7 @@ Crossfilter是一个js库，为js环境下（通常是前端）处理多维度�
         {date: "2011-11-14T17:22:59Z", quantity: 2, total: 90, tip: 0, type: "tab"},
         {date: "2011-11-14T17:25:45Z", quantity: 2, total: 200, tip: 0, type: "cash"},
         {date: "2011-11-14T17:29:52Z", quantity: 1, total: 200, tip: 100, type: "visa"}
-    ]);``
+    ]);`   
    返回值是一个经过复杂封装的crossfilter对象，它具备以下方法。
 1.	add:ƒ add(newData)，增加数据记录。
 2.	dimension:ƒ dimension(value)，创建维度。
