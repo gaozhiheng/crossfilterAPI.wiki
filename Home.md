@@ -2,7 +2,7 @@ Welcome to the crossfilterAPI wiki!
 欢迎访问crossfilterAPI详解页面
 # 1.关于crossfilte
     Crossfilter是一个js库，为js环境下（通常是前端）处理多维度大数据集提供了有力工具。现今，客户端机器的性能已得到飞跃式发展，有了这个库，我们大可以放心地把大量数据查询到客户机，然后在此基础上进行多维度的数据统计汇总分析。据介绍，其运算速度极快，在百万级别的数据量下，仍然可以把响应时间控制在30ms之内。
-    下面介绍其API的使用方法。详细参见：http://square.github.io/crossfilter/。
+    下面介绍其API的使用方法。详细参见：![http://square.github.io/crossfilter/](http://square.github.io/crossfilter/)。
 # 2.创建crossfilter对象crossfilter([records])
    在调用API之前，我们需要首先以记录集矩阵为输入，调用构造函数，创建crossfilter对象。
  
