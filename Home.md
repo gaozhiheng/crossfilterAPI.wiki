@@ -1,10 +1,11 @@
 Corssfilter API详解
+
 # 1.	关于crossfilte
 Crossfilter是一个js库，为js环境下（通常是前端）处理多维度大数据集提供了有力工具。现今，客户端机器的性能已得到飞跃式发展，有了这个库，我们大可以放心地把大量数据查询到客户机，然后在此基础上进行多维度的数据统计汇总分析。据介绍，其运算速度极快，在百万级别的数据量下，仍然可以把响应时间控制在30ms之内。
 下面介绍其API的使用方法。详细参见：http://square.github.io/crossfilter/。
-# 2.	创建crossfilter对象crossfilter([records])
+# 2. 	创建crossfilter对象crossfilter([records])
    在调用API之前，我们需要首先以记录集矩阵为输入，调用构造函数，创建crossfilter对象。代码如下，你可以把crossfilter.js和crossfilter_test.html两个文件下载到本地，然后用chrome浏览器打开crossfilter_test.html，代码将会自动执行。
-` var payments = crossfilter([
+    var payments = crossfilter([
         {date: "2011-11-14T16:17:54Z", quantity: 2, total: 190, tip: 100, type: "tab"},
         {date: "2011-11-14T16:20:19Z", quantity: 2, total: 190, tip: 100, type: "tab"},
         {date: "2011-11-14T16:28:54Z", quantity: 1, total: 300, tip: 200, type: "visa"},
@@ -17,8 +18,7 @@ Crossfilter是一个js库，为js环境下（通常是前端）处理多维度�
         {date: "2011-11-14T17:22:59Z", quantity: 2, total: 90, tip: 0, type: "tab"},
         {date: "2011-11-14T17:25:45Z", quantity: 2, total: 200, tip: 0, type: "cash"},
         {date: "2011-11-14T17:29:52Z", quantity: 1, total: 200, tip: 100, type: "visa"}
-    ]);` 
-
+    ]);
    返回值是一个经过复杂封装的crossfilter对象，它具备以下方法。
 1.	add:ƒ add(newData)，增加数据记录。
 2.	dimension:ƒ dimension(value)，创建维度。
@@ -74,25 +74,22 @@ paymentsByTotal.filter(null); // 取payments中所有记录
 
 下面可以验证一下filter对crossfilter.remove方法的影响：
 首先设置过滤器: paymentsByTotal.filter(200); // 取payments中 total= 200 的记录
-
 然后调用删除数据方法：payments.remove();
-
 清除过滤器paymentsByTotal.filter();
-
 查看数据：paymentsByTotal.top(12);
 1.	(10) [{…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}]
-   1.	0:{date: "2011-11-14T16:28:54Z", quantity: 1, total: 300, tip: 200, type: "visa"}
-   2.	1:{date: "2011-11-14T16:20:19Z", quantity: 2, total: 190, tip: 100, type: "tab"}
-   3.	2:{date: "2011-11-14T16:17:54Z", quantity: 2, total: 190, tip: 100, type: "tab"}
-   4.	3:{date: "2011-11-14T16:54:06Z", quantity: 1, total: 100, tip: 0, type: "cash"}
-   5.	4:{date: "2011-11-14T17:22:59Z", quantity: 2, total: 90, tip: 0, type: "tab"}
-   6.	5:{date: "2011-11-14T17:07:21Z", quantity: 2, total: 90, tip: 0, type: "tab"}
-   7.	6:{date: "2011-11-14T16:58:03Z", quantity: 2, total: 90, tip: 0, type: "tab"}
-   8.	7:{date: "2011-11-14T16:53:41Z", quantity: 2, total: 90, tip: 0, type: "tab"}
-   9.	8:{date: "2011-11-14T16:48:46Z", quantity: 2, total: 90, tip: 0, type: "tab"}
-   10.	9:{date: "2011-11-14T16:30:43Z", quantity: 2, total: 90, tip: 0, type: "tab"}
-   11.	length:10
-   12.	__proto__:Array(0)
+1.	0:{date: "2011-11-14T16:28:54Z", quantity: 1, total: 300, tip: 200, type: "visa"}
+2.	1:{date: "2011-11-14T16:20:19Z", quantity: 2, total: 190, tip: 100, type: "tab"}
+3.	2:{date: "2011-11-14T16:17:54Z", quantity: 2, total: 190, tip: 100, type: "tab"}
+4.	3:{date: "2011-11-14T16:54:06Z", quantity: 1, total: 100, tip: 0, type: "cash"}
+5.	4:{date: "2011-11-14T17:22:59Z", quantity: 2, total: 90, tip: 0, type: "tab"}
+6.	5:{date: "2011-11-14T17:07:21Z", quantity: 2, total: 90, tip: 0, type: "tab"}
+7.	6:{date: "2011-11-14T16:58:03Z", quantity: 2, total: 90, tip: 0, type: "tab"}
+8.	7:{date: "2011-11-14T16:53:41Z", quantity: 2, total: 90, tip: 0, type: "tab"}
+9.	8:{date: "2011-11-14T16:48:46Z", quantity: 2, total: 90, tip: 0, type: "tab"}
+10.	9:{date: "2011-11-14T16:30:43Z", quantity: 2, total: 90, tip: 0, type: "tab"}
+11.	length:10
+12.	__proto__:Array(0)
 从以上运行结果可以看到，total=200的两条记录已经从数据集中删除了。
 # 4.	汇总dimension.group([groupValue])
 把维度数据集按groupValue返回值进行分类统计。默认是统计记录数。
@@ -102,22 +99,22 @@ paymentGroupsByTotal.size()
 4
 paymentGroupsByTotal.top(4);  （注：同样，也可调用buttom方法）
 1.	(4) [{…}, {…}, {…}, {…}]
-   1.	0:{key: 0, value: 6}
-   2.	1:{key: 1, value: 3}
-   3.	2:{key: 2, value: 2}
-   4.	3:{key: 3, value: 1}
-   5.	length:4
-   6.	__proto__:Array(0)
+1.	0:{key: 0, value: 6}
+2.	1:{key: 1, value: 3}
+3.	2:{key: 2, value: 2}
+4.	3:{key: 3, value: 1}
+5.	length:4
+6.	__proto__:Array(0)
 注意：维度的group方法是忽略filter的，只有crossfilter对象的groupAll操作才会应用到已设置的filter。这种设计可能会令人感到奇怪，只是如果corssfilter与dc.js结合使用的话，这种设计就比较方便了。
 ## 4.1	取得所有数据（返回矩阵）group.all()
 paymentGroupsByTotal.all() （返回与top(4)是一致的）
 1.	(4) [{…}, {…}, {…}, {…}]
-   1.	0:{key: 0, value: 6}
-   2.	1:{key: 1, value: 3}
-   3.	2:{key: 2, value: 2}
-   4.	3:{key: 3, value: 1}
-   5.	length:4
-   6.	__proto__:Array(0)
+1.	0:{key: 0, value: 6}
+2.	1:{key: 1, value: 3}
+3.	2:{key: 2, value: 2}
+4.	3:{key: 3, value: 1}
+5.	length:4
+6.	__proto__:Array(0)
 
 
 ## 4.2	自定义其它汇总方法group.reduce(add, remove, initial)
@@ -149,22 +146,22 @@ function reduceInitial() {
 修改后再次查看
 paymentGroupsByTotal.top(4);
 1.	(4) [{…}, {…}, {…}, {…}]
-   1.	0:{key: 0, value: 540}
-   2.	1:{key: 1, value: 480}
-   3.	2:{key: 2, value: 400}
-   4.	3:{key: 3, value: 300}
-   5.	length:4
-   6.	__proto__:Array(0)
+1.	0:{key: 0, value: 540}
+2.	1:{key: 1, value: 480}
+3.	2:{key: 2, value: 400}
+4.	3:{key: 3, value: 300}
+5.	length:4
+6.	__proto__:Array(0)
 ## 4.3	快捷统计记录数group.reduceCount()
 计数统计是比较常用的，所以提供了一个reduceCount方法负责完成。
 paymentGroupsByTotal.reduceCount().top(4)
 1.	(4) [{…}, {…}, {…}, {…}]
-   1.	0:{key: 0, value: 6}
-   2.	1:{key: 1, value: 3}
-   3.	2:{key: 2, value: 2}
-   4.	3:{key: 3, value: 1}
-   5.	length:4
-   6.	__proto__:Array(0)
+1.	0:{key: 0, value: 6}
+2.	1:{key: 1, value: 3}
+3.	2:{key: 2, value: 2}
+4.	3:{key: 3, value: 1}
+5.	length:4
+6.	__proto__:Array(0)
 ## 4.4	快捷统计总和group.reduceSum(value)
 加总统计也是比较常用的，所以提供了一个reduceSum方法负责完成，表示对value的值进行分类加总。
 如
@@ -172,12 +169,12 @@ var paymentQuantityByTotal = paymentGroupsByTotal.reduceSum(function(d) { return
 
 paymentQuantityByTotal.top(4);
 1.	(4) [{…}, {…}, {…}, {…}]
-   1.	0:{key: 0, value: 12}
-   2.	1:{key: 1, value: 5}
-   3.	2:{key: 2, value: 3}
-   4.	3:{key: 3, value: 1}
-   5.	length:4
-   6.	__proto__:Array(0)
+1.	0:{key: 0, value: 12}
+2.	1:{key: 1, value: 5}
+3.	2:{key: 2, value: 3}
+4.	3:{key: 3, value: 1}
+5.	length:4
+6.	__proto__:Array(0)
 ## 4.5	排序group.order(orderValue)
     汇总的结果通常要求按一定的规则排序，默认它是按key值排序，但我们可以调用group.order(orderValue),指定按orderValue的值排序。
 例如，
@@ -207,20 +204,20 @@ var topTotals = paymentVolumeByType.reduce(reduceAdd, reduceRemove, reduceInitia
 
 topTotals.top(3);
 1.	 (3) [{…}, {…}, {…}]
-   1.	0:
-      1.	key:"tab"
-      2.	value:{count: 8, total: 920}
-      3.	__proto__:Object
-   2.	1:
-      1.	key:"visa"
-      2.	value:{count: 2, total: 500}
-      3.	__proto__:Object
-   3.	2:
-      1.	key:"cash"
-      2.	value:{count: 2, total: 300}
-      3.	__proto__:Object
-   4.	length:3
-   5.	__proto__:Array(0)
+1.	0:
+1.	key:"tab"
+2.	value:{count: 8, total: 920}
+3.	__proto__:Object
+2.	1:
+1.	key:"visa"
+2.	value:{count: 2, total: 500}
+3.	__proto__:Object
+3.	2:
+1.	key:"cash"
+2.	value:{count: 2, total: 300}
+3.	__proto__:Object
+4.	length:3
+5.	__proto__:Array(0)
 默认是降序排列的，如果想升序排列，则把orderValue修订如下即可：
 function orderValue(p) {
   return -p.total;
@@ -294,17 +291,17 @@ function reduceInitial1() {
 paymentGroupsByTypeAndQuan.reduce(reduceAdd1, reduceRemove1, reduceInitial1);
 paymentGroupsByTypeAndQuan.all();
 1.	(4) [{…}, {…}, {…}, {…}]
-   1.	0:
-      1.	key:"cash:1"
-      2.	value:{type: "cash", quantity: 1, count: 1, total: 100}
-      3.	__proto__:Object
-   2.	1:
-      1.	key:"cash:2"
-      2.	value:{type: "cash", quantity: 2, count: 1, total: 200}
-      3.	__proto__:Object
-   3.	2:{key: "tab:2", value: {…}}
-   4.	3:{key: "visa:1", value: {…}}
-   5.	length:4
-   6.	__proto__:Array(0)
+1.	0:
+1.	key:"cash:1"
+2.	value:{type: "cash", quantity: 1, count: 1, total: 100}
+3.	__proto__:Object
+2.	1:
+1.	key:"cash:2"
+2.	value:{type: "cash", quantity: 2, count: 1, total: 200}
+3.	__proto__:Object
+3.	2:{key: "tab:2", value: {…}}
+4.	3:{key: "visa:1", value: {…}}
+5.	length:4
+6.	__proto__:Array(0)
 
-】完]
+
